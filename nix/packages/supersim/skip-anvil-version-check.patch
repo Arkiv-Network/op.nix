@@ -1,0 +1,26 @@
+diff --git a/cmd/main.go b/cmd/main.go
+index 1234567..abcdefg 100644
+--- a/cmd/main.go
++++ b/cmd/main.go
+@@ -81,11 +81,13 @@ func SupersimMain(ctx *cli.Context, closeApp context.CancelCauseFunc) (cliapp.L
+
+ func SupersimMain(ctx *cli.Context, closeApp context.CancelCauseFunc) (cliapp.Lifecycle, error) {
+ 	log := oplog.NewLogger(oplog.AppOut(ctx), oplog.ReadCLIConfig(ctx))
+-	ok, minAnvilErr := isMinAnvilInstalled()
+-	if !ok {
+-		return nil, fmt.Errorf("anvil version timestamp of %s or higher is required, please use foundryup to update to the latest version.", minAnvilTimestamp)
+-	}
+-	if minAnvilErr != nil {
+-		return nil, fmt.Errorf("error determining installed anvil version: %w.", minAnvilErr)
+-	}
++	// Skip anvil version check when running in Nix environment
++	// Nix manages the anvil version for us
++	// ok, minAnvilErr := isMinAnvilInstalled()
++	// if !ok {
++	// 	return nil, fmt.Errorf("anvil version timestamp of %s or higher is required, please use foundryup to update to the latest version.", minAnvilTimestamp)
++	// }
++	// if minAnvilErr != nil {
++	// 	return nil, fmt.Errorf("error determining installed anvil version: %w.", minAnvilErr)
++	// }
+
+ 	cfg, err := config.ReadCLIConfig(ctx)
